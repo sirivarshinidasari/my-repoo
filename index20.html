@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Recipe Roulette</title>
+<style>
+body {font-family: Arial; text-align: center; background: #fff8f0; margin: 0; padding: 0;}
+h1 {color: #ff7043;}
+button {padding: 10px 20px; background: #ff7043; color: #fff; border: none; cursor: pointer; border-radius: 5px;}
+.recipe-card {background: #fff; margin: 20px auto; padding: 20px; max-width: 300px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);}
+.recipe-card img {width: 100%; border-radius: 10px;}
+</style>
+</head>
+<body>
+<h1>🍽 Recipe Roulette</h1>
+<p>Click below to get a surprise recipe!</p>
+<button onclick="getRecipe()">Get Recipe</button>
+<div id="recipe" class="recipe-card" style="display:none;"></div>
+
+<script>
+const recipes = [
+  {name:"Pasta Primavera", img:"https://via.placeholder.com/300x200?text=Pasta", time:"20 mins"},
+  {name:"Veggie Stir-Fry", img:"https://via.placeholder.com/300x200?text=Stir-Fry", time:"15 mins"},
+  {name:"Chocolate Cake", img:"https://via.placeholder.com/300x200?text=Cake", time:"45 mins"},
+  {name:"Tacos", img:"https://via.placeholder.com/300x200?text=Tacos", time:"25 mins"}
+];
+function getRecipe(){
+  let r = recipes[Math.floor(Math.random()*recipes.length)];
+  document.getElementById("recipe").innerHTML = 
+    `<h2>${r.name}</h2><img src="${r.img}" alt="${r.name}">
+     <p>Cooking Time: ${r.time}</p>`;
+  document.getElementById("recipe").style.display="block";
+}
+</script>
+</body>
+</html>
